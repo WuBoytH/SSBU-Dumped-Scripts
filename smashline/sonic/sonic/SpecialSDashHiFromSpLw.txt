@@ -1,4 +1,33 @@
-unsafe extern "C" fn expression_0x2133133476(agent: &mut L2CAgentBase) {
+unsafe extern "C" fn game_specialsdashhifromsplw(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        JostleModule::set_status(agent.module_accessor, false);
+        AttackModule::clear_all(agent.module_accessor);
+        macros::ATTACK(agent, *FIGHTER_SONIC_STATUS_SPECIAL_S_DASH_ATTACK_ID_DEFAULT as u64, 0, Hash40::new("hip"), 1.0, 9, 15, 0, 70, 3.8, 0.0, 1.5, 0.0, None, None, None, 0.5, 0.5, *ATTACK_SETOFF_KIND_ON, *ATTACK_LR_CHECK_F, false, 0, 0.0, 2, false, false, false, false, true, *COLLISION_SITUATION_MASK_GA, *COLLISION_CATEGORY_MASK_ALL, *COLLISION_PART_MASK_ALL, false, Hash40::new("collision_attr_normal"), *ATTACK_SOUND_LEVEL_L, *COLLISION_SOUND_ATTR_KICK, *ATTACK_REGION_BODY);
+        AttackModule::set_captured_same_time_attack(agent.module_accessor, *FIGHTER_SONIC_STATUS_SPECIAL_S_DASH_ATTACK_ID_DEFAULT, true);
+        AttackModule::set_attack_keep_rumble(agent.module_accessor, 0, true);
+    }
+}
+
+unsafe extern "C" fn effect_specialsdashhifromsplw(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::EFFECT_FLW_POS(agent, Hash40::new("sonic_spinwind_continuoushit"), Hash40::new("sphere"), 0, 0, 0, 0, 0, 0, 1, true);
+    }
+    wait(agent.lua_state_agent, 4.0);
+    loop {
+        wait(agent.lua_state_agent, 4.0);
+        if macros::is_excute(agent) {
+            macros::LANDING_EFFECT(agent, Hash40::new("sys_dash_smoke"), Hash40::new("top"), 0, 0, 5, 0, 0, 0, 0.7, 0, 0, 0, 0, 0, 0, true);
+        }
+    }
+}
+
+unsafe extern "C" fn sound_specialsdashhifromsplw(agent: &mut L2CAgentBase) {
+    if macros::is_excute(agent) {
+        macros::PLAY_SE(agent, Hash40::new("se_sonic_special_s01"));
+    }
+}
+
+unsafe extern "C" fn expression_specialsdashhifromsplw(agent: &mut L2CAgentBase) {
     if macros::is_excute(agent) {
         VisibilityModule::set_int64(agent.module_accessor, hash40("body"), hash40("body_sphere"));
         macros::HIT_NODE(agent, Hash40::new("waist"), *HIT_STATUS_OFF);
